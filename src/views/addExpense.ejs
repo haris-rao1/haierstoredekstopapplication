@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports</title>
+  <link rel="stylesheet" href="/output.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+</head>
+
+<body class=" bg-white-100 text-gray-800 font-sans min-h-screen flex">
+
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <!-- Sidebar -->
+    <%- include('partials/navbar.ejs') %>
+      <!-- Mobile Menu Button (Only on Small Screens) -->
+      <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+</div>
+      <!-- Main Content -->
+      <main class="flex-1 bg-white min-h-screen overflow-auto">
+        <form id="expenseForm" class="max-w-lg mx-auto bg-white p-6 rounded-lg shadow-md">
+          <h2 class="text-2xl font-bold mb-4 text-center">Add Expense</h2>
+
+          <label for="date" clblock text-sm font-medium text-gray-700 mb-3">Date:</label>
+          <input type="date" id="date" name="date" required class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm" oninput="handleInput(event)">
+
+          <label for="expanceName" class="block text-sm font-medium text-gray-700 mb-3">Expance Name:</label>
+          <input type="text" id="expanceName" name="expanceName" required class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm" oninput="handleInput(event)">
+
+          <label for="bankName" class="block text-sm font-medium text-gray-700 mb-3">Bank Name</label>
+          <input type="text" id="bankName" name="bankName" placeholder="Enter bank name"
+            class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm"
+            autocomplete="off" required oninput="filterBankNameSuggestions(event)" />
+          <ul id="bankNameSuggestionsList"
+            class="absolute w-1/6 bg-white border border-gray-200 rounded-lg shadow-md mt-1 hidden"></ul>
+          
+
+          <label for="amount" class="block text-sm font-medium text-gray-700 mb-3">Amount:</label>
+          <input type="number" id="amount" name="amount" required class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm" oninput="handleInput(event)" min="0">
+
+          <label for="description" class="block text-sm font-medium text-gray-700 mb-3">Description:</label>
+          <textarea id="description" name="description" class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm" oninput="handleInput(event)"></textarea>
+
+          <button type="submit" class="mt-4 bg-blue-500 text-white p-2 rounded-md w-full">Add Expense</button>
+        </form>
+      </main>
+
+  <script src="./script/addExpense.js"></script>
+  <script src="./script/sidebarLogic.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/loadBankNames.js"></script>
+  <script src="./script/validation.js"></script>
+</body>
+
+</html>

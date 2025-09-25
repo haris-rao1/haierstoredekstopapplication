@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Work Assignments </title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="/extraStylingClasses.css">  
+</head>
+<body class="bg-white-100 text-gray-800 font-sans min-h-screen flex">
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('partials/navbar.ejs') %>
+    <!-- Mobile Menu Button (Only on Small Screens) -->
+   <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 bg-white min-h-screen overflow-auto">  
+    <!-- Back Button -->
+    <div class="mb-6">
+      <button onclick="window.history.back()" class="flex items-center text-blue-600 hover:text-blue-800">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+        </svg>
+        Back
+      </button>
+    </div>
+  <div class="max-w-7xl mx-auto">
+    <h1 class="text-3xl font-bold mb-4 text-center text-purple-700">Work Assignments</h1>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-4 mb-6 items-end">
+      <label>
+        Start Date:
+        <input type="date" id="startDate" class="border p-2 rounded" />
+      </label>
+      <label>
+        End Date:
+        <input type="date" id="endDate" class="border p-2 rounded" />
+      </label>
+      <button onclick="fetchAssignments()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Filter</button>
+    </div>
+
+    <!-- Assignment Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse border">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="border px-4 py-2">Date</th>
+            <th class="border px-4 py-2">Description</th>
+            <th class="border px-4 py-2">Amount Collected</th>
+            <th class="border px-4 py-2">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="assignmentTable" class="bg-white">
+          <!-- Rows will be inserted here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </main>
+  <script src="./script/workAssignment.js"></script>
+  <script src="./script/sidebarLogic.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/validation.js" defer></script>
+</body>
+</html>

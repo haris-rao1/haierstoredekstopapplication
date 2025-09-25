@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Dashboard</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <link rel="stylesheet" href="/output.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .card-border-primary { border-left: 4px solid #4F46E5; }
+    .card-border-success { border-left: 4px solid #10B981; }
+    .card-border-warning { border-left: 4px solid #F59E0B; }
+    .card-border-danger { border-left: 4px solid #EF4444; }
+    .view-button.active {
+      background-color: #4F46E5;
+      color: white;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex">
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('partials/navbar.ejs') %>
+    <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+
+  </div>
+  
+  <!-- Main Content -->
+  <main class="flex-1 p-6 overflow-auto">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-2xl font-bold">Business Overview</h1>
+      <div class="text-gray-500" id="currentDate"></div>
+    </div>
+
+    <!-- View Toggle Buttons -->
+    <div class="flex space-x-4 mb-8">
+      <button id="inventoryViewBtn" class="view-button active px-4 py-2 rounded-md border border-primary text-primary hover:bg-primary hover:text-white transition">
+        Inventory Overview
+      </button>
+      <button id="operationsViewBtn" class="view-button px-4 py-2 rounded-md border border-primary text-primary hover:bg-primary hover:text-white transition">
+        Operations Overview
+      </button>
+    </div>
+
+    <!-- Inventory View (Default) -->
+    <div id="inventoryView">
+      <!-- Summary Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Inventory Value -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-primary">
+          <h3 class="text-gray-500 text-sm font-medium">Total Inventory Value</h3>
+          <p class="mt-2 text-3xl font-bold">Rs <span id="totalInventoryValue">0</span></p>
+        </div>
+        
+        <!-- Potential Profit -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-success">
+          <h3 class="text-gray-500 text-sm font-medium">Potential Profit</h3>
+          <p class="mt-2 text-3xl font-bold">Rs <span id="potentialProfit">0</span></p>
+        </div>
+        
+        <!-- Monthly Sales -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-warning">
+          <h3 class="text-gray-500 text-sm font-medium">Monthly Sales</h3>
+          <p class="mt-2 text-3xl font-bold">Rs <span id="monthlySales">0</span></p>
+        </div>
+        
+        <!-- Monthly Expenses -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-danger">
+          <h3 class="text-gray-500 text-sm font-medium">Monthly Expenses</h3>
+          <p class="mt-2 text-3xl font-bold">Rs <span id="monthlyExpenses">0</span></p>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Sales Trend -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Monthly Sales Trend</h3>
+          <canvas id="salesChart" height="300"></canvas>
+        </div>
+        
+        <!-- Inventory Distribution -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Inventory Distribution</h3>
+          <canvas id="inventoryChart" height="300"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Activity Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Recent Sales -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Recent Sales</h3>
+          <div id="recentSales" class="space-y-4"></div>
+        </div>
+        
+        <!-- Recent Purchases -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Recent Purchases</h3>
+          <div id="recentPurchases" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Alerts Section -->
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-semibold">Inventory Alerts</h3>
+          <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm" id="inventoryAlertsCount">0</span>
+        </div>
+        <div id="lowStockAlerts" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- Operations View (Hidden by default) -->
+    <div id="operationsView" class="hidden">
+      <!-- Summary Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Active Employees -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-primary">
+          <h3 class="text-gray-500 text-sm font-medium">Active Employees</h3>
+          <p class="mt-2 text-3xl font-bold"><span id="activeEmployees">0</span></p>
+        </div>
+        
+        <!-- Monthly Salary Expenses -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-success">
+          <h3 class="text-gray-500 text-sm font-medium">Salary Expenses</h3>
+          <p class="mt-2 text-3xl font-bold">Rs <span id="monthlySalaryExpenses">0</span></p>
+        </div>
+        
+        <!-- Total Work Assignments -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-warning">
+          <h3 class="text-gray-500 text-sm font-medium">Work Assignments</h3>
+          <p class="mt-2 text-3xl font-bold"><span id="totalWorkAssignments">0</span></p>
+        </div>
+        
+        <!-- Amount Collected -->
+        <div class="bg-white p-6 rounded-lg shadow-sm card-border-danger">
+          <h3 class="text-gray-500 text-sm font-medium">Amount Collected</h3>
+          <p class="mt-2 text-3xl font-bold">Rs <span id="totalAmountCollected">0</span></p>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Employee Attendance -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Employee Attendance</h3>
+          <canvas id="attendanceChart" height="300"></canvas>
+        </div>
+        
+        <!-- Expense Distribution -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Expense Distribution</h3>
+          <canvas id="expenseChart" height="300"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Activity Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Recent Expenses -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Recent Expenses</h3>
+          <div id="recentExpenses" class="space-y-4"></div>
+        </div>
+        
+        <!-- Recent Work Assignments -->
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <h3 class="text-xl font-semibold mb-4">Recent Work Assignments</h3>
+          <div id="recentWorkAssignments" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Alerts Section -->
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-semibold">Operations Alerts</h3>
+          <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm" id="operationsAlertsCount">0</span>
+        </div>
+        <div id="employeeAlerts" class="space-y-2"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./script/dashboard.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/sidebarLogic.js"></script>
+</body>
+</html>

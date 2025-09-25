@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark Attendance</title>
+  <link rel="stylesheet" href="/output.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="stylesheet" href="/extraStylingClasses.css" />
+</head>
+
+<body class="bg-white text-gray-800 font-sans min-h-screen flex flex-col md:flex-row">
+  <!-- Sidebar -->
+  <aside class="text-white">
+    <%- include('partials/navbar.ejs') %>
+    <!-- Mobile Menu Button -->
+    <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+
+  </aside>
+   
+  <!-- Main Content -->
+  <main class="flex-1 bg-white overflow-auto p-4 w-full">
+    <h2 class="text-2xl font-bold mb-2">Mark Attendance</h2>
+    <p class="text-gray-600 mb-4">
+      Select Date:
+      <input type="date" id="date" class="px-3 py-2 border border-gray-300 rounded" />
+    </p>
+
+    <!-- Responsive Form -->
+    <form id="attendanceForm" class="w-full max-w-5xl mx-auto p-4 md:p-6 bg-white rounded-xl shadow space-y-6">
+      <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Mark Employee Attendance</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="empId" class="block text-sm font-medium text-gray-700">Employee ID</label>
+          <input type="number" id="empId" placeholder="Enter ID"
+            class="mt-1 w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 px-3 py-2" />
+        </div>
+
+        <div>
+          <label for="empName" class="block text-sm font-medium text-gray-700">Employee Name</label>
+          <input type="text" id="empName" placeholder="Name" readonly
+            class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+        </div>
+
+        <div>
+          <label for="attendanceStatus" class="block text-sm font-medium text-gray-700">Attendance Status</label>
+          <select name="attendanceStatus" id="attendanceStatus"
+            class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Half Leave">Half Leave</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="salaryAmount" class="block text-sm font-medium text-gray-700">Daily Payment</label>
+          <input type="number" id="salaryAmount" placeholder="Amount" 
+            class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="submit"
+          class="bg-blue-600 text-white px-6 py-2 rounded-md shadow hover:bg-blue-700 transition-all">
+          Submit Attendance
+        </button>
+      </div>
+    </form>
+
+    <!-- Attendance Table -->
+    <div id="markedAttendanceSection" class="mt-10 hidden">
+      <h3 class="text-xl font-semibold mb-2">Today's Marked Attendance</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full table-auto border border-gray-300 text-sm">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="px-3 py-2 text-left whitespace-nowrap">ID</th>
+              <th class="px-3 py-2 text-left whitespace-nowrap">Name</th>
+              <th class="px-3 py-2 text-left whitespace-nowrap">Status</th>
+              <th class="px-3 py-2 text-left whitespace-nowrap">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="markedAttendanceBody">
+            <!-- Filled dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="./script/sidebarLogic.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/attendence.js"></script>
+</body>
+
+</html>

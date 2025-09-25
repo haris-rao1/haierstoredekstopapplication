@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Inventory</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+</head>
+
+<body class="bg-white-100 text-gray-800 font-sans min-h-screen flex">
+
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    
+    <!-- Sidebar -->
+    <%- include('partials/navbar.ejs') %>
+    <!-- Mobile Menu Button (Only on Small Screens) -->
+   <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+
+  </div>
+    <!-- Main Content -->
+    <main class="flex-1 p-6 bg-white min-h-screen overflow-auto">
+        <a href="/reports"><img src="/back.svg" alt=""></a>
+      <h1 class="text-3xl font-bold mb-6 text-center">Update Sales  info</h1>
+
+      <div class="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold mb-4">Edit Sale - Invoice #<span id="invoiceNumber"></span></h2>
+
+        <!-- Form for updating sale -->
+        <form id="editSaleForm" class="space-y-4">
+            <input type="hidden" id="invoiceHidden" name="invoiceNumber">
+
+            <label class="block">
+                <span class="text-gray-700">Customer Name</span>
+                <input type="text" id="customerName" name="customerName" class="w-full p-2 border rounded-md" readonly>
+            </label>
+            
+            <label class="block">
+              <span class="text-gray-700">Contact #</span>
+              <input type="text" id="contact1" name="contact1" class="w-full p-2 border rounded-md" readonly>
+          </label>
+
+          <label class="block">
+            <span class="text-gray-700">Total Amount</span>
+            <input type="number" id="totalAmount" name="totalAmount" class="w-full p-2 border rounded-md">
+        </label>
+
+            <label class="block">
+                <span class="text-gray-700">Paid Amount</span>
+                <input type="number" id="paidAmount" name="paidAmount" class="w-full p-2 border rounded-md">
+            </label>
+
+            <!-- Sold Products Table -->
+            <div>
+                <h3 class="text-sm font-semibold">Sold Products</h3>
+                <table class="w-full border-collapse border border-gray-300 mt-2">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="border p-2">Product Name</th>
+                            <th class="border p-2">Quantity</th>
+                            <th class="border p-2">Purchase Price</th>
+                            <th class="border p-2">Selling Price</th>
+                            <th class="border p-2">Customer Sale Price</th>
+                            <th class="border p-2">Total Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="soldProductsTable"></tbody>
+                </table>
+            </div>
+
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md">Update Sale</button>
+        </form>
+    </div>
+    </main>
+
+  <!-- JavaScript -->
+  <script src="./script/sidebarLogic.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/editSales.js"></script>
+  <script src="./script/validation.js" defer></script>
+</body>
+</html> 

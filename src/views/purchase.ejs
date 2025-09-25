@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Form</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex">
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('partials/navbar.ejs') %>
+     <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 bg-white min-h-screen overflow-auto">
+    <h2 class="text-2xl font-bold mb-4">Add New Purchase</h2>
+    <form id="purchaseForm" >
+      <!-- Supplier Info -->
+      <div class="mb-4">
+        <label for="supplierName" class="block text-lg font-medium text-gray-700">Supplier Name</label>
+        <input type="text" id="supplierName" name="supplierName"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required autocomplete="off" oninput="handleInput(event)">
+      </div>
+
+      <div class="mb-4">
+        <label for="contact1" class="block text-lg font-medium text-gray-700">Contact 1</label>
+        <input type="text" id="contact1" name="contact1"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          autocomplete="off" oninput="handleInput(event)">
+      </div>
+
+      <div class="mb-4">
+        <label for="contact2" class="block text-lg font-medium text-gray-700">Contact 2</label>
+        <input type="text" id="contact2" name="contact2"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          autocomplete="off" oninput="handleInput(event)">
+      </div>
+
+      <div class="mb-4">
+        <label for="dateOfPurchase" class="block text-lg font-medium text-gray-700">Date of Purchase</label>
+        <input type="date" id="dateOfPurchase" name="dateOfPurchase"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required oninput="handleInput(event)">
+      </div>
+
+      <!-- Items Table -->
+      <div class="mb-4 overflow-x-auto">
+        <h3 class="text-xl font-semibold">Items</h3>
+        <table class="text-sm min-w-full table-auto mt-4 border border-gray-300">
+          <thead>
+            <tr>
+              <th class="px-4 py-2 border">Product Name</th>
+              <th class="px-4 py-2 border">Unit Type</th>
+              <th class="px-4 py-2 border">Unit Quantity</th>
+              <th class="px-4 py-2 border">Quantity In Unit</th>
+              <th class="px-4 py-2 border">Total Piece Quantity</th>
+              <th class="px-4 py-2 border">Item Amount</th>
+              <th class="px-4 py-2 border">Total Amount</th>
+              <th class="px-4 py-2 border">Profit Amount Per Item</th>
+              <th class="px-4 py-2 border">Reorder Level</th>
+              <th class="px-4 py-2 border"></th>
+            </tr>
+          </thead>
+          <tbody id="itemsList">
+            <tr>
+              <td>
+                <input type="text" name="items[0][productName]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                  oninput="handleInput(event); filterSuggestions(event)" autocomplete="off" required>
+                  <ul class="suggestions-list absolute w-1/4 bg-white border border-gray-200 rounded-lg shadow-md mt-1 hidden"></ul>
+
+              </td>
+              <td>
+                <select name="items[0][unitType]" class="w-full px-4 py-2 border border-gray-300 rounded-md">
+                  <option value="piece">Piece</option>
+                  <option value="box">Box</option>
+                  <option value="packet">Packet</option>
+                </select>
+              </td>
+              <td>
+                <input type="number" name="items[0][unitQuantity]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md" autocomplete="off" 
+                  oninput="handleInput(event)" min="0" required>
+              </td>
+              <td>
+                <input type="number" name="items[0][quantityInUnit]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md" autocomplete="off" value="1"
+                  oninput="handleInput(event)" min="0" required>
+              </td>
+              <td>
+                <input type="number" name="items[0][totalPieceQuantity]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md" autocomplete="off"
+                  oninput="handleInput(event)" readonly required>
+              </td>
+              <td>
+                <input type="number" name="items[0][itemAmount]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md" oninput="handleInput(event)"
+                  autocomplete="off" min="0" required>
+              </td>
+              <td>
+                <input type="number" name="items[0][totalAmount]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md" readonly oninput="handleInput(event)"
+                  autocomplete="off" min="0" required>
+              </td>
+              <td>
+                <input type="number" name="items[0][profitAmountPerItem]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md" oninput="handleInput(event)"
+                  autocomplete="off" min="0" required>
+              </td>
+              <td>
+                <input type="number" name="items[0][reorderLevel]"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md" oninput="handleInput(event)"
+                  autocomplete="off" min="0">
+              </td>
+              <td>
+                <button type="button" class="bg-red-500 text-white px-4 py-2 rounded-md"
+                  onclick="removeItem(this)">Remove</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <button type="button" class="mt-4 bg-green-500 text-white px-4 py-2 rounded-md" onclick="addItem()">Add
+          Item</button>
+      </div>
+
+      <!-- Total Paid Amount and Paid Status -->
+      <div class="mb-4">
+        <label for="totalPurchaseAmount" class="block text-lg font-medium text-gray-700">Total Purchase Amount</label>
+        <input type="number" id="totalPurchaseAmount" name="totalPurchaseAmount"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md" readonly>
+      </div>
+
+      <!-- Total Paid Amount and Paid Status -->
+      <div class="mb-4">
+        <label for="totalPaidAmount" class="block text-lg font-medium text-gray-700">Total Paid Amount</label>
+        <input type="number" id="totalPaidAmount" name="totalPaidAmount"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md" required oninput="handleInput(event)" min="0"
+          autocomplete="off" value="0">
+      </div>
+
+
+
+      <button type="submit" class="mt-4 bg-blue-500 text-white px-6 py-2 rounded-md">Submit Purchase</button>
+    </form>
+  </main>
+  </div>
+
+  <script src="./script/purchase.js"></script>
+  <!-- JavaScript -->
+  <script src="./script/sidebarLogic.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/validation.js"></script>
+</body>
+
+</html>

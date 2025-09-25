@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    .tech-gradient {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+    }
+    .table-container {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex">
+  
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('partials/navbar.ejs') %>
+   <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+</div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 bg-white min-h-screen overflow-auto">
+    <h1 class="text-4xl rounded-md font-bold mb-6 text-center tech-gradient bg-clip-text text-transparent">
+      Employee Management
+    </h1>
+    <div class="flex justify-end">
+      <button id="add-employee" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+        ADD Employee
+      </button>
+    </div>
+    <!-- Employee List -->
+    <section class="mt-8">
+      <h2 class="text-2xl font-semibold text-gray-700 text-center">Employees List</h2>
+      <div class="table-container bg-white p-4 shadow-md rounded-lg mt-4">
+        <table class="min-w-full border-collapse border border-gray-300">
+          <thead>
+            <tr class="bg-gray-200">
+              <th class="border border-gray-300 px-4 py-2">Employee ID</th>
+              <th class="border border-gray-300 px-4 py-2">Name</th>
+              <th class="border border-gray-300 px-4 py-2">Role</th>
+              <th class="border border-gray-300 px-4 py-2">Contact</th>
+              <th class="border border-gray-300 px-4 py-2">Joining Date</th>
+              <th class="border border-gray-300 px-4 py-2">Salary Type</th>
+              <th class="border border-gray-300 px-4 py-2">Daily Salary Amount</th>
+              <th class="border border-gray-300 px-4 py-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employee-list">
+            <!-- Employees will be added here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="./script//employee.js"></script>
+  <script src="./script/sidebarLogic.js"></script>
+  <script src="./script/validation.js" defer></script>
+  <script src="./script/logout.js"></script>
+</body>
+</html>

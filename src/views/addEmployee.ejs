@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management </title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    .tech-gradient {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+    }
+    .table-container {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex">
+  
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('partials/navbar.ejs') %>
+    <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 bg-white min-h-screen overflow-auto">
+    <!-- Back Button -->
+    <div class="mb-6">
+      <button onclick="window.history.back()" class="flex items-center text-blue-600 hover:text-blue-800">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+        </svg>
+        Back
+      </button>
+    </div>
+    <h1 class="text-4xl rounded-md font-bold mb-6 text-center tech-gradient bg-clip-text text-transparent">
+      Employee Management
+    </h1>
+
+    <!-- Employee Form -->
+    <form id="employee-form" class="space-y-2 max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-2xl font-semibold text-gray-700">Add Employee</h2>
+
+      <!-- Name -->
+      <label for="name" class="block text-sm font-semibold text-gray-700">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Employee Name"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+          required oninput="handleInput(event)" autocomplete="off"/>
+  
+      <!-- Role -->
+      <label for="role" class="block text-sm font-semibold text-gray-700">Role:</label>
+      <input type="text" id="role" name="role" placeholder="Role"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+          required oninput="handleInput(event)" autocomplete="off" />
+  
+      <!-- Contact -->
+      <label for="contact1" class="block text-sm font-semibold text-gray-700">Contact:</label>
+      <input type="text" id="contact1" name="contact1" placeholder="Contact"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+          required oninput="handleInput(event)" autocomplete="off" />
+  
+      <!-- Joining Date -->
+      <label for="joiningDate" class="block text-sm font-semibold text-gray-700">Joining Date:</label>
+      <input type="date" id="joiningDate" name="joiningDate"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+          required oninput="handleInput(event)" autocomplete="off"/>
+  
+      <!-- Salary Type -->
+      <!-- <label for="salaryType" class="block text-sm font-semibold text-gray-700">Salary Type:</label>
+      <select id="salaryType" name="salaryType"
+          class="w-full border-2 border-gray-300 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500"
+          oninput="handleInput(event)">
+          <option value="monthly">Monthly</option>
+          <option value="daily">Daily</option>
+      </select> -->
+  
+      <!-- Salary Amount -->
+      <label for="salaryAmount" class="block text-sm font-semibold text-gray-700">Salary Amount:</label>
+      <input type="number" id="salaryAmount" name="salaryAmount" placeholder="Salary Amount"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+          required oninput="handleInput(event)" autocomplete="off"/>
+          
+  
+      <button type="submit"
+        class="w-full tech-gradient text-white py-3 rounded-lg shadow hover:opacity-90 transition">
+        Add Employee
+      </button>
+    </form>
+
+  <script src="./script/addEmployee.js"></script>
+  <script src="./script/sidebarLogic.js"></script>
+  <script src="./script/validation.js" defer></script>
+  <script src="./script/logout.js"></script>
+</body>
+</html>

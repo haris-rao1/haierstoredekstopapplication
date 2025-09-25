@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noman Butt Haier Store</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/ccc8081302.js" crossorigin="anonymous"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .form-container {
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+    }
+    
+    .input-field {
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .input-field:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    
+    .login-btn {
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+    }
+    
+    .login-btn:active {
+      transform: translateY(0);
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.4);
+      margin: 20px 0;
+    }
+    
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .divider::before {
+      margin-right: 10px;
+    }
+    
+    .divider::after {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+  <!-- Background Effect -->
+  <div class="fixed inset-0 bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 opacity-90"></div>
+  <div class="fixed inset-0 opacity-20" style="background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiPgo8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDAwMDAwIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDVMNSAwWk02IDRMNCA2Wk0tMSAxTDEgLTFaIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=')"></div>
+
+  <!-- Main Content -->
+  <div class="relative w-full max-w-md">
+    <!-- Logo Header -->
+    <div class="text-center mb-2">
+      <div class=" mx-auto mb-4   flex items-center justify-center ">
+        <img src="/logo.png" alt="Noman Butt Haier Store Logo" class="w-20 h-22">
+      </div>
+      <h1 class="text-4xl font-bold gradient-text mb-2">Noman Butt Haier Store</h1>
+      <p class="text-gray-400 text-sm">Secure Login Portal</p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form-container rounded-xl p-5">
+      <h2 class="text-2xl font-bold text-white mb-1 text-center">Welcome Back</h2>
+
+      <!-- Error Message Container -->
+      <div id="error-message" class="hidden mb-2 p-3 text-sm rounded-lg bg-red-500 bg-opacity-80 text-white" role="alert"
+        aria-live="polite"></div>
+
+      <form id="loginForm" novalidate>
+        <!-- Username Input -->
+        <div class="mb-2">
+          <label for="username" class="block text-sm font-medium text-gray-300 mb-2">Username</label>
+          <div class="relative">
+            <input type="text" id="username" name="username" autocomplete="username" required
+              class="input-field w-full px-4 py-3 pl-10 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+              placeholder="Enter your username">
+            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" aria-hidden="true">
+              <i class="fas fa-user"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="mb-2">
+          <label for="password" class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+          <div class="relative">
+            <input type="password" id="password" name="password" autocomplete="current-password" required
+              class="input-field w-full px-4 py-3 pl-10 pr-10 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+              placeholder="Enter your password">
+            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" aria-hidden="true">
+              <i class="fas fa-lock"></i>
+            </span>
+            <button type="button" id="togglePassword"
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-400"
+              aria-label="Show password">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center">
+            <input id="remember-me" name="remember-me" type="checkbox" 
+              class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+            <label for="remember-me" class="ml-2 block text-sm text-gray-300">Remember me</label>
+          </div>
+          <div class="text-sm">
+            <a href="#" class="font-medium text-blue-400 hover:text-blue-300">Forgot password?</a>
+          </div>
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" id="login-btn"
+          class="login-btn w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold py-3 px-4 rounded-lg flex justify-center items-center disabled:opacity-50"
+          disabled>
+          <span id="login-text">Sign In</span>
+          <span id="loading"
+            class="hidden ml-2 animate-spin border-2 border-white border-t-transparent rounded-full w-5 h-5"></span>
+        </button>
+
+        <!-- Divider -->
+        <div class="divider text-xs">OR</div>
+
+        <!-- Social Login -->
+        <div class="grid grid-cols-2 gap-3">
+          <a href="#" class="flex items-center justify-center py-2 px-4 bg-white bg-opacity-05 rounded-lg hover:bg-opacity-10 transition">
+            <i class="fab fa-google text-red-400 mr-2"></i>
+            <span class="text-sm text-gray-300">Google</span>
+          </a>
+          <a href="#" class="flex items-center justify-center py-2 px-4 bg-white bg-opacity-05 rounded-lg hover:bg-opacity-10 transition">
+            <i class="fab fa-microsoft text-blue-400 mr-2"></i>
+            <span class="text-sm text-gray-300">Microsoft</span>
+          </a>
+        </div>
+      </form>
+
+      <!-- Sign Up Link -->
+      <div class="mt-6 text-center text-sm text-gray-400">
+        Don't have an account? <a href="#" class="text-blue-400 hover:text-blue-300 font-medium">Sign up</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-2 text-center text-xs text-gray-500">
+      © 2023 Noman Butt Haier Store. All rights reserved.
+    </div>
+  </div>
+
+  <!-- Keep original script references -->
+  <script src="./script/login.js"></script>
+  
+</body>
+
+</html>
